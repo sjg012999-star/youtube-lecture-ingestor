@@ -22,6 +22,7 @@ dev = ["pytest>=7.4"]
 [project.scripts]
 slide-capture = "slide_capture.cli:main"
 slide-ocr = "slide_capture.ocr_cli:main"
+slide-align = "slide_capture.transcript_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

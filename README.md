@@ -175,9 +175,67 @@ result = extract_text("output/", TextExtractionConfig(lang="eng+kor"))
 print(result.slides_with_text, "/", result.slide_count, "slides had text")
 ```
 
+## Phase 2 — Transcript Alignment ✅
+
+Attaches the *spoken* transcript to each slide by timestamp, so you know what was
+said while each slide was on screen.
+
+- **Parsing** (`transcript.py`): pure WebVTT / SRT parsers (strip caption tags,
+  dedupe repeated auto-caption lines) plus the alignment logic — each slide owns
+  the time from when it appeared until the next slide appears. Fully unit-tested
+  offline.
+- **Pipeline** (`transcript_pipeline.py`): gets subtitles (explicit file,
+  injected fetcher, or yt-dlp from the manifest's URL), aligns them, writes a
+  `transcript` field per slide and a combined `aligned.md` (OCR text + spoken).
+
+### Usage
+
+```bash
+# Download captions for the manifest's source URL and align them
+slide-align output/ --langs en,ko
+
+# Use a local subtitle file instead of downloading
+slide-align output/ --subtitle lecture.en.vtt
+
+# Module form
+python -m slide_capture.transcript_cli output/
+```
+
+`aligned.md` (excerpt):
+
+```markdown
+## Slide 1 (1.0s)
+![slide 1](slide_001_0s.png)
+**On slide (OCR):**
+
+Lecture 1: Introduction
+**Spoken:**
+
+Hello and welcome to the first lecture ...
+```
+
+### Programmatic API (Phase 2)
+
+```python
+from slide_capture import align_transcript, TranscriptConfig
+
+result = align_transcript("output/", TranscriptConfig(langs="en,ko"))
+print(result.slides_with_transcript, "/", result.slide_count, "slides aligned")
+```
+
+## End-to-end
+
+```bash
+slide-capture "https://youtu.be/VIDEO_ID" -o output/   # Phase 0: slides
+slide-ocr     output/ --lang eng+kor                   # Phase 1: text on slides
+slide-align   output/ --langs en,ko                    # Phase 2: spoken transcript
+# -> output/manifest.json now has image + OCR text + spoken transcript per slide
+# -> output/aligned.md is a readable combined document
+```
+
 ## Roadmap
 
 - **Phase 0 — Slide capture core** ✅
 - **Phase 1 — OCR / text extraction per slide** ✅
-- Phase 2 — Transcript download & alignment to slides
+- **Phase 2 — Transcript download & alignment to slides** ✅
 - Phase 3 — Summarisation / structured notes
