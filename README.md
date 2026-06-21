@@ -112,9 +112,72 @@ pytest            # detector + hashing logic (no video/network needed)
 > not required**. For higher resolutions that need stream merging, install
 > ffmpeg and pass a custom format via the API (`CaptureConfig.download_format`).
 
+## Phase 1 — OCR Text Extraction ✅
+
+Reads a Phase 0 output directory and runs OCR over every captured slide,
+enriching the manifest and producing readable text files.
+
+```
+output/ (from Phase 0)            output/ (after Phase 1)
+├── slide_001_0s.png      ──►     ├── slide_001_0s.png
+├── manifest.json                 ├── manifest.json        # slides now carry `text`
+                                  ├── text/
+                                  │   └── slide_001_0s.txt  # one .txt per slide
+                                  └── transcript.txt        # all slide text, in order
+```
+
+- **OCR engine** (`ocr.py`): a small `OCREngine` interface with a Tesseract
+  backend (`pytesseract`). The interface is injectable, so the pipeline is
+  unit-tested with a fake engine — no Tesseract needed for tests. Other backends
+  (EasyOCR, cloud OCR) can be added behind the same interface.
+- **Pipeline** (`text_extraction.py`): loads `manifest.json`, OCRs each slide,
+  merges `text` / `ocr_confidence` back into the manifest, and writes per-slide
+  `.txt` files plus a combined `transcript.txt`.
+
+### Install (Phase 1)
+
+Needs the system Tesseract binary in addition to the Python deps:
+
+```bash
+brew install tesseract tesseract-lang   # macOS; provides eng, kor, etc.
+pip install -r requirements.txt          # adds pytesseract, pillow
+```
+
+### Usage
+
+```bash
+# After Phase 0 produced ./output, extract text from its slides
+slide-ocr output/ --lang eng+kor
+
+# English only, no per-slide text files
+slide-ocr output/ --lang eng --no-text-files
+
+# Module form
+python -m slide_capture.ocr_cli output/ --lang eng+kor
+```
+
+Enriched `manifest.json` slide entry:
+
+```json
+{
+  "index": 1, "image_path": "slide_001_0s.png",
+  "appeared_at_sec": 0.0, "captured_at_sec": 1.0, "phash": "9f3c...",
+  "text": "Lecture 1: Introduction\n...", "ocr_confidence": 88.4, "ocr_lang": "eng+kor"
+}
+```
+
+### Programmatic API (Phase 1)
+
+```python
+from slide_capture import extract_text, TextExtractionConfig
+
+result = extract_text("output/", TextExtractionConfig(lang="eng+kor"))
+print(result.slides_with_text, "/", result.slide_count, "slides had text")
+```
+
 ## Roadmap
 
-- **Phase 0 — Slide capture core** ✅ (this milestone)
-- Phase 1 — OCR / text extraction per slide
+- **Phase 0 — Slide capture core** ✅
+- **Phase 1 — OCR / text extraction per slide** ✅
 - Phase 2 — Transcript download & alignment to slides
 - Phase 3 — Summarisation / structured notes
