@@ -1,0 +1,7 @@
+# Phase 0 — slide capture core
+numpy>=1.24
+opencv-python>=4.8        # frame decoding / extraction
+yt-dlp>=2024.1            # YouTube download
+
+# Dev / test
+pytest>=7.4
