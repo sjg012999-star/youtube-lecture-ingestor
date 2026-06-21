@@ -223,14 +223,67 @@ result = align_transcript("output/", TranscriptConfig(langs="en,ko"))
 print(result.slides_with_transcript, "/", result.slide_count, "slides aligned")
 ```
 
+## Phase 3 — Study Notes (LLM) ✅
+
+Summarises each slide's OCR text + spoken transcript into structured study notes,
+then synthesises a lecture-level overview.
+
+- **Summariser** (`summarizer.py`): a small `Summarizer` interface with a Claude
+  backend (the official `anthropic` SDK, model `claude-opus-4-8`, adaptive
+  thinking + streaming). The interface is injectable and the prompt-building
+  functions are pure, so the pipeline is unit-tested with a fake engine — no API
+  key or network needed for tests.
+- **Pipeline** (`notes_pipeline.py`): loads `manifest.json`, builds a per-slide
+  prompt from `text` (Phase 1) and `transcript` (Phase 2), writes a `notes` field
+  per slide, generates an overview from the per-slide notes, and writes a
+  readable `notes.md`.
+
+### Install (Phase 3)
+
+```bash
+pip install -r requirements.txt        # adds anthropic
+export ANTHROPIC_API_KEY=sk-ant-...    # required at run time (not for tests)
+```
+
+### Usage
+
+```bash
+# After Phases 0-2 produced ./output (slides + OCR + transcript)
+slide-notes output/
+
+# Force an output language and spend more on reasoning
+slide-notes output/ --language Korean --effort max
+
+# English only, skip the lecture overview, no notes.md
+slide-notes output/ --language English --no-overview --no-files
+
+# Module form
+python -m slide_capture.notes_cli output/
+```
+
+Enriched `manifest.json`: each slide gains a `notes` field, plus a top-level
+`notes` block with the model, language, and the lecture `overview`. `notes.md`
+combines the overview and per-slide notes into a readable document.
+
+### Programmatic API (Phase 3)
+
+```python
+from slide_capture import generate_notes, NotesConfig
+
+result = generate_notes("output/", NotesConfig(language="auto", effort="high"))
+print(result.slides_with_notes, "/", result.slide_count, "slides summarised")
+```
+
 ## End-to-end
 
 ```bash
 slide-capture "https://youtu.be/VIDEO_ID" -o output/   # Phase 0: slides
 slide-ocr     output/ --lang eng+kor                   # Phase 1: text on slides
 slide-align   output/ --langs en,ko                    # Phase 2: spoken transcript
-# -> output/manifest.json now has image + OCR text + spoken transcript per slide
-# -> output/aligned.md is a readable combined document
+slide-notes   output/                                  # Phase 3: LLM study notes
+# -> output/manifest.json: image + OCR text + transcript + notes per slide
+# -> output/aligned.md   : OCR + spoken, combined
+# -> output/notes.md     : overview + per-slide study notes
 ```
 
 ## Roadmap
@@ -238,4 +291,4 @@ slide-align   output/ --langs en,ko                    # Phase 2: spoken transcr
 - **Phase 0 — Slide capture core** ✅
 - **Phase 1 — OCR / text extraction per slide** ✅
 - **Phase 2 — Transcript download & alignment to slides** ✅
-- Phase 3 — Summarisation / structured notes
+- **Phase 3 — Summarisation / structured notes** ✅

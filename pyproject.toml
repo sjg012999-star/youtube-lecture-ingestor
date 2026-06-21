@@ -14,6 +14,7 @@ dependencies = [
     "yt-dlp>=2024.1",
     "pytesseract>=0.3.10",
     "pillow>=10.0",
+    "anthropic>=0.40",
 ]
 
 [project.optional-dependencies]
@@ -23,6 +24,7 @@ dev = ["pytest>=7.4"]
 slide-capture = "slide_capture.cli:main"
 slide-ocr = "slide_capture.ocr_cli:main"
 slide-align = "slide_capture.transcript_cli:main"
+slide-notes = "slide_capture.notes_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

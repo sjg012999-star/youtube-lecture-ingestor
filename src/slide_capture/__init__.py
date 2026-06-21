@@ -12,6 +12,14 @@ from .transcript import (
     parse_vtt,
 )
 from .transcript_pipeline import TranscriptConfig, TranscriptResult, align_transcript
+from .notes_pipeline import NotesConfig, NotesResult, generate_notes
+from .summarizer import (
+    ClaudeSummarizer,
+    Summarizer,
+    build_overview_prompt,
+    build_slide_prompt,
+    get_summarizer,
+)
 
 __all__ = [
     # Phase 0 — slide capture
@@ -36,6 +44,15 @@ __all__ = [
     "align_segments_to_slides",
     "parse_vtt",
     "parse_srt",
+    # Phase 3 — LLM study notes
+    "generate_notes",
+    "NotesConfig",
+    "NotesResult",
+    "Summarizer",
+    "ClaudeSummarizer",
+    "get_summarizer",
+    "build_slide_prompt",
+    "build_overview_prompt",
 ]
 
 __version__ = "0.1.0"

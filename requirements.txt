@@ -7,5 +7,8 @@ yt-dlp>=2024.1            # YouTube download
 pytesseract>=0.3.10       # needs system `tesseract` binary (brew install tesseract tesseract-lang)
 pillow>=10.0
 
+# Phase 3 — LLM study notes
+anthropic>=0.40           # needs ANTHROPIC_API_KEY in the environment
+
 # Dev / test
 pytest>=7.4
