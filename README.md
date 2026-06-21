@@ -112,6 +112,12 @@ pytest            # detector + hashing logic (no video/network needed)
 > not required**. For higher resolutions that need stream merging, install
 > ffmpeg and pass a custom format via the API (`CaptureConfig.download_format`).
 
+> TLS note: on Python builds without a usable system CA bundle (e.g. the
+> python.org macOS installer), yt-dlp would otherwise fail with
+> `CERTIFICATE_VERIFY_FAILED`. The download paths call `net.ensure_ca_bundle()`,
+> which points OpenSSL at `certifi`'s bundle automatically (respecting an
+> existing `SSL_CERT_FILE`), so no manual setup is needed.
+
 ## Phase 1 — OCR Text Extraction ✅
 
 Reads a Phase 0 output directory and runs OCR over every captured slide,

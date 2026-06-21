@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from .downloader import is_url
+from .net import ensure_ca_bundle
 from .transcript import (
     TranscriptSegment,
     align_segments_to_slides,
@@ -62,6 +63,8 @@ def fetch_subtitles(
         raise RuntimeError(
             "yt-dlp is required to fetch subtitles. Install with: pip install yt-dlp"
         ) from exc
+
+    ensure_ca_bundle()  # fix TLS verification on Pythons without a system CA bundle
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)

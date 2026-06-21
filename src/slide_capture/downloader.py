@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+from .net import ensure_ca_bundle
+
 # Single-file progressive stream up to 720p; falls back to best available.
 DEFAULT_FORMAT = "best[ext=mp4][height<=720]/best[height<=720]/best"
 
@@ -44,6 +46,8 @@ def download_video(
         raise RuntimeError(
             "yt-dlp is required to download videos. Install it with: pip install yt-dlp"
         ) from exc
+
+    ensure_ca_bundle()  # fix TLS verification on Pythons without a system CA bundle
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)

@@ -2,6 +2,7 @@
 numpy>=1.24
 opencv-python>=4.8        # frame decoding / extraction
 yt-dlp>=2024.1            # YouTube download
+certifi>=2024.0           # CA bundle for yt-dlp TLS (Pythons without a system store)
 
 # Phase 1 — OCR text extraction
 pytesseract>=0.3.10       # needs system `tesseract` binary (brew install tesseract tesseract-lang)
