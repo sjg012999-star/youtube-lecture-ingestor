@@ -1,6 +1,20 @@
 # youtube-lecture-ingestor
 
+[![CI](https://github.com/sjg012999-star/youtube-lecture-ingestor/actions/workflows/ci.yml/badge.svg)](https://github.com/sjg012999-star/youtube-lecture-ingestor/actions/workflows/ci.yml)
+
 Ingest YouTube lectures into structured, searchable knowledge.
+
+## Quick start — one command
+
+```bash
+lecture-ingest "https://youtu.be/VIDEO_ID" -o output/
+```
+
+Runs the whole pipeline: capture slides → OCR → align spoken transcript →
+generate LLM study notes. Later phases degrade gracefully — if Tesseract isn't
+installed or the video has no subtitles, you still get everything the
+environment allows (set `ANTHROPIC_API_KEY` for the notes step). Individual
+phases remain available as separate commands below.
 
 ## Phase 0 — Slide Capture Core ✅
 
@@ -283,6 +297,10 @@ print(result.slides_with_notes, "/", result.slide_count, "slides summarised")
 ## End-to-end
 
 ```bash
+# One shot (recommended):
+lecture-ingest "https://youtu.be/VIDEO_ID" -o output/
+
+# Or phase by phase:
 slide-capture "https://youtu.be/VIDEO_ID" -o output/   # Phase 0: slides
 slide-ocr     output/ --lang eng+kor                   # Phase 1: text on slides
 slide-align   output/ --langs en,ko                    # Phase 2: spoken transcript
