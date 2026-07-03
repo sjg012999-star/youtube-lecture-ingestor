@@ -1,0 +1,261 @@
+INFO Downloading video: https://www.youtube.com/live/RGZw7k4yKSI
+[youtube] Extracting URL: https://www.youtube.com/live/RGZw7k4yKSI
+[1/4] Capturing slides from https://www.youtube.com/live/RGZw7k4yKSI ...
+[youtube] RGZw7k4yKSI: Downloading webpage
+WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+[youtube] RGZw7k4yKSI: Downloading android vr player API JSON
+[info] RGZw7k4yKSI: Downloading 1 format(s): 18
+[download] Destination: e2e_output/video/RGZw7k4yKSI.mp4
+[download]   0.0% of   94.20MiB at  756.41KiB/s ETA 02:11[download]   0.0% of   94.20MiB at    1.29MiB/s ETA 01:13[download]   0.0% of   94.20MiB at    2.79MiB/s ETA 00:33[download]   0.0% of   94.20MiB at    5.65MiB/s ETA 00:16[download]   0.0% of   94.20MiB at    9.33MiB/s ETA 00:10[download]   0.1% of   94.20MiB at   11.47MiB/s ETA 00:08[download]   0.1% of   94.20MiB at    1.98MiB/s ETA 00:47[download]   0.3% of   94.20MiB at    1.91MiB/s ETA 00:49[download]   0.5% of   94.20MiB at    2.53MiB/s ETA 00:37[download]   1.1% of   94.20MiB at    3.77MiB/s ETA 00:24[download]   2.1% of   94.20MiB at    5.87MiB/s ETA 00:15[download]   4.2% of   94.20MiB at    7.77MiB/s ETA 00:11[download]   8.5% of   94.20MiB at    2.58MiB/s ETA 00:33[download]  10.3% of   94.20MiB at    2.90MiB/s ETA 00:29[download]  10.3% of   94.20MiB at  Unknown B/s ETA Unknown[download]  10.3% of   94.20MiB at  Unknown B/s ETA Unknown[download]  10.3% of   94.20MiB at  Unknown B/s ETA Unknown[download]  10.3% of   94.20MiB at  Unknown B/s ETA Unknown[download]  10.3% of   94.20MiB at    6.89MiB/s ETA 00:12  [download]  10.4% of   94.20MiB at    7.91MiB/s ETA 00:10[download]  10.4% of   94.20MiB at   11.40MiB/s ETA 00:07[download]  10.6% of   94.20MiB at   11.67MiB/s ETA 00:07[download]  10.8% of   94.20MiB at  955.54KiB/s ETA 01:30[download]  11.4% of   94.20MiB at    1.71MiB/s ETA 00:48[download]  12.4% of   94.20MiB at    3.15MiB/s ETA 00:26[download]  14.5% of   94.20MiB at    2.65MiB/s ETA 00:30[download]  16.9% of   94.20MiB at    2.09MiB/s ETA 00:37[download]  18.5% of   94.20MiB at    2.28MiB/s ETA 00:33[download]  20.7% of   94.20MiB at    2.39MiB/s ETA 00:31[download]  20.7% of   94.20MiB at  Unknown B/s ETA Unknown[download]  20.7% of   94.20MiB at  Unknown B/s ETA Unknown[download]  20.7% of   94.20MiB at    6.48MiB/s ETA 00:11  [download]  20.7% of   94.20MiB at   10.01MiB/s ETA 00:07[download]  20.7% of   94.20MiB at    6.07MiB/s ETA 00:12[download]  20.7% of   94.20MiB at    6.72MiB/s ETA 00:11[download]  20.8% of   94.20MiB at   11.43MiB/s ETA 00:06[download]  20.9% of   94.20MiB at   10.24MiB/s ETA 00:07[download]  21.2% of   94.20MiB at   14.78MiB/s ETA 00:05[download]  21.7% of   94.20MiB at    2.86MiB/s ETA 00:25[download]  22.8% of   94.20MiB at    4.78MiB/s ETA 00:15[download]  24.9% of   94.20MiB at    2.77MiB/s ETA 00:25[download]  27.0% of   94.20MiB at    3.39MiB/s ETA 00:20[download]  31.1% of   94.20MiB at    3.33MiB/s ETA 00:19[download]  31.1% of   94.20MiB at    3.34MiB/s ETA 00:19[download]  31.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  31.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  31.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  31.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  31.2% of   94.20MiB at    6.84MiB/s ETA 00:09  [download]  31.2% of   94.20MiB at    6.18MiB/s ETA 00:10[download]  31.3% of   94.20MiB at    9.76MiB/s ETA 00:06[download]  31.4% of   94.20MiB at   11.80MiB/s ETA 00:05[download]  31.7% of   94.20MiB at   16.16MiB/s ETA 00:03[download]  32.2% of   94.20MiB at    1.12MiB/s ETA 00:57[download]  32.8% of   94.20MiB at    1.54MiB/s ETA 00:41[download]  34.0% of   94.20MiB at    1.78MiB/s ETA 00:34[download]  36.4% of   94.20MiB at    1.93MiB/s ETA 00:30[download]  38.7% of   94.20MiB at    2.39MiB/s ETA 00:24[download]  41.5% of   94.20MiB at    2.68MiB/s ETA 00:20[download]  41.5% of   94.20MiB at  Unknown B/s ETA Unknown[download]  41.5% of   94.20MiB at  Unknown B/s ETA Unknown[download]  41.5% of   94.20MiB at  Unknown B/s ETA Unknown[download]  41.5% of   94.20MiB at  Unknown B/s ETA Unknown[download]  41.5% of   94.20MiB at    5.55MiB/s ETA 00:09  [download]  41.6% of   94.20MiB at    6.28MiB/s ETA 00:08[download]  41.6% of   94.20MiB at    9.03MiB/s ETA 00:06[download]  41.8% of   94.20MiB at   12.90MiB/s ETA 00:04[download]  42.0% of   94.20MiB at   18.41MiB/s ETA 00:02[download]  42.6% of   94.20MiB at  684.32KiB/s ETA 01:20[download]  42.9% of   94.20MiB at  911.16KiB/s ETA 01:00[download]  43.6% of   94.20MiB at    1.33MiB/s ETA 00:40[download]  45.1% of   94.20MiB at    1.90MiB/s ETA 00:27[download]  48.0% of   94.20MiB at    2.18MiB/s ETA 00:22[download]  50.8% of   94.20MiB at    2.45MiB/s ETA 00:18[download]  52.1% of   94.20MiB at    2.19MiB/s ETA 00:20[download]  52.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  52.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  52.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  52.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  52.1% of   94.20MiB at    7.01MiB/s ETA 00:06  [download]  52.1% of   94.20MiB at    6.42MiB/s ETA 00:07[download]  52.2% of   94.20MiB at   11.38MiB/s ETA 00:03[download]  52.3% of   94.20MiB at   12.10MiB/s ETA 00:03[download]  52.6% of   94.20MiB at   16.70MiB/s ETA 00:02[download]  53.1% of   94.20MiB at  583.83KiB/s ETA 01:17[download]  53.4% of   94.20MiB at  746.48KiB/s ETA 01:00[download]  54.0% of   94.20MiB at    1.03MiB/s ETA 00:41[download]  55.3% of   94.20MiB at    1.61MiB/s ETA 00:26[download]  57.7% of   94.20MiB at    2.00MiB/s ETA 00:19[download]  60.9% of   94.20MiB at    2.57MiB/s ETA 00:14[download]  62.2% of   94.20MiB at    2.16MiB/s ETA 00:16[download]  62.2% of   94.20MiB at  365.10KiB/s ETA 01:40[download]  62.2% of   94.20MiB at  984.96KiB/s ETA 00:37[download]  62.2% of   94.20MiB at    2.14MiB/s ETA 00:16[download]  62.2% of   94.20MiB at    4.42MiB/s ETA 00:08[download]  62.2% of   94.20MiB at    3.34MiB/s ETA 00:10[download]  62.3% of   94.20MiB at    4.69MiB/s ETA 00:07[download]  62.3% of   94.20MiB at    5.81MiB/s ETA 00:06[download]  62.5% of   94.20MiB at    9.07MiB/s ETA 00:03[download]  62.7% of   94.20MiB at   12.51MiB/s ETA 00:02[download]  63.3% of   94.20MiB at   17.23MiB/s ETA 00:02[download]  64.3% of   94.20MiB at    1.59MiB/s ETA 00:21[download]  65.2% of   94.20MiB at    2.22MiB/s ETA 00:14[download]  67.0% of   94.20MiB at    2.52MiB/s ETA 00:12[download]  70.5% of   94.20MiB at    1.58MiB/s ETA 00:17[download]  72.2% of   94.20MiB at    1.87MiB/s ETA 00:13[download]  72.7% of   94.20MiB at    1.96MiB/s ETA 00:13[download]  72.7% of   94.20MiB at  Unknown B/s ETA Unknown[download]  72.7% of   94.20MiB at  Unknown B/s ETA Unknown[download]  72.7% of   94.20MiB at  Unknown B/s ETA Unknown[download]  72.7% of   94.20MiB at  Unknown B/s ETA Unknown[download]  72.8% of   94.20MiB at    8.69MiB/s ETA 00:02  [download]  72.8% of   94.20MiB at    7.02MiB/s ETA 00:03[download]  72.9% of   94.20MiB at   11.92MiB/s ETA 00:02[download]  73.0% of   94.20MiB at   12.63MiB/s ETA 00:02[download]  73.2% of   94.20MiB at   16.47MiB/s ETA 00:01[download]  73.8% of   94.20MiB at   21.43MiB/s ETA 00:01[download]  74.8% of   94.20MiB at    1.65MiB/s ETA 00:14[download]  75.8% of   94.20MiB at    2.12MiB/s ETA 00:10[download]  77.6% of   94.20MiB at    3.27MiB/s ETA 00:06[download]  81.2% of   94.20MiB at    2.73MiB/s ETA 00:06[download]  83.0% of   94.20MiB at    2.57MiB/s ETA 00:06[download]  83.0% of   94.20MiB at  Unknown B/s ETA Unknown[download]  83.0% of   94.20MiB at  Unknown B/s ETA Unknown[download]  83.1% of   94.20MiB at  Unknown B/s ETA Unknown[download]  83.1% of   94.20MiB at   10.17MiB/s ETA 00:01  [download]  83.1% of   94.20MiB at    8.61MiB/s ETA 00:01[download]  83.1% of   94.20MiB at    7.84MiB/s ETA 00:02[download]  83.2% of   94.20MiB at   12.71MiB/s ETA 00:01[download]  83.3% of   94.20MiB at   13.68MiB/s ETA 00:01[download]  83.6% of   94.20MiB at    4.40MiB/s ETA 00:03[download]  84.1% of   94.20MiB at    7.79MiB/s ETA 00:01[download]  85.2% of   94.20MiB at    2.09MiB/s ETA 00:06[download]  86.5% of   94.20MiB at    3.09MiB/s ETA 00:04[download]  89.0% of   94.20MiB at    2.83MiB/s ETA 00:03[download]  91.7% of   94.20MiB at    2.29MiB/s ETA 00:03[download]  93.4% of   94.20MiB at    2.25MiB/s ETA 00:02[download]  93.6% of   94.20MiB at    2.22MiB/s ETA 00:02[download]  93.6% of   94.20MiB at  Unknown B/s ETA Unknown[download]  93.6% of   94.20MiB at  Unknown B/s ETA Unknown[download]  93.6% of   94.20MiB at  Unknown B/s ETA Unknown[download]  93.6% of   94.20MiB at   13.95MiB/s ETA 00:00  [download]  93.7% of   94.20MiB at    4.92MiB/s ETA 00:01[download]  93.7% of   94.20MiB at    4.12MiB/s ETA 00:01[download]  93.8% of   94.20MiB at    6.19MiB/s ETA 00:00[download]  93.9% of   94.20MiB at    9.43MiB/s ETA 00:00[download]  94.1% of   94.20MiB at   14.51MiB/s ETA 00:00[download]  94.7% of   94.20MiB at   21.17MiB/s ETA 00:00[download]  95.7% of   94.20MiB at  598.70KiB/s ETA 00:06[download]  96.3% of   94.20MiB at  743.07KiB/s ETA 00:04[download]  97.3% of   94.20MiB at 1020.93KiB/s ETA 00:02[download]  99.5% of   94.20MiB at    1.54MiB/s ETA 00:00[download] 100.0% of   94.20MiB at    1.43MiB/s ETA 00:00[download] 100% of   94.20MiB in 00:00:42 at 2.22MiB/s   
+INFO Video ready: e2e_output/video/RGZw7k4yKSI.mp4 (3485s, 640x360 @ 30.0fps)
+INFO Slide 1 captured at 1.0s -> slide_001_1s.png
+INFO Slide 2 captured at 11.0s -> slide_002_11s.png
+INFO Slide 3 captured at 24.0s -> slide_003_24s.png
+INFO Slide 4 captured at 26.0s -> slide_004_26s.png
+INFO Slide 5 captured at 77.1s -> slide_005_77s.png
+INFO Slide 6 captured at 152.2s -> slide_006_152s.png
+INFO Slide 7 captured at 162.2s -> slide_007_162s.png
+INFO Slide 8 captured at 177.2s -> slide_008_177s.png
+INFO Slide 9 captured at 188.2s -> slide_009_188s.png
+INFO Slide 10 captured at 192.2s -> slide_010_192s.png
+INFO Slide 11 captured at 294.3s -> slide_011_294s.png
+INFO Slide 12 captured at 298.3s -> slide_012_298s.png
+INFO Slide 13 captured at 391.4s -> slide_013_391s.png
+INFO Slide 14 captured at 417.4s -> slide_014_417s.png
+INFO Slide 15 captured at 427.4s -> slide_015_427s.png
+INFO Slide 16 captured at 454.5s -> slide_016_454s.png
+INFO Slide 17 captured at 523.5s -> slide_017_524s.png
+INFO Slide 18 captured at 555.6s -> slide_018_556s.png
+INFO Slide 19 captured at 595.6s -> slide_019_596s.png
+INFO Slide 20 captured at 598.6s -> slide_020_599s.png
+INFO Slide 21 captured at 605.6s -> slide_021_606s.png
+INFO Slide 22 captured at 652.7s -> slide_022_653s.png
+INFO Slide 23 captured at 671.7s -> slide_023_672s.png
+INFO Slide 24 captured at 697.7s -> slide_024_698s.png
+INFO Slide 25 captured at 812.8s -> slide_025_813s.png
+INFO Slide 26 captured at 842.8s -> slide_026_843s.png
+INFO Slide 27 captured at 867.9s -> slide_027_868s.png
+INFO Slide 28 captured at 878.9s -> slide_028_879s.png
+INFO Slide 29 captured at 923.9s -> slide_029_924s.png
+INFO Slide 30 captured at 1004.0s -> slide_030_1004s.png
+INFO Slide 31 captured at 1009.0s -> slide_031_1009s.png
+INFO Slide 32 captured at 1015.0s -> slide_032_1015s.png
+INFO Slide 33 captured at 1035.0s -> slide_033_1035s.png
+INFO Slide 34 captured at 1051.0s -> slide_034_1051s.png
+INFO Slide 35 captured at 1055.1s -> slide_035_1055s.png
+INFO Slide 36 captured at 1155.2s -> slide_036_1155s.png
+INFO Slide 37 captured at 1172.2s -> slide_037_1172s.png
+INFO Slide 38 captured at 1279.3s -> slide_038_1279s.png
+INFO Slide 39 captured at 1301.3s -> slide_039_1301s.png
+INFO Slide 40 captured at 1352.4s -> slide_040_1352s.png
+INFO Slide 41 captured at 1372.4s -> slide_041_1372s.png
+INFO Slide 42 captured at 1398.4s -> slide_042_1398s.png
+INFO Slide 43 captured at 1408.4s -> slide_043_1408s.png
+INFO Slide 44 captured at 1443.4s -> slide_044_1443s.png
+INFO Slide 45 captured at 1473.5s -> slide_045_1473s.png
+INFO Slide 46 captured at 1478.5s -> slide_046_1478s.png
+INFO Slide 47 captured at 1513.5s -> slide_047_1514s.png
+INFO Slide 48 captured at 1518.5s -> slide_048_1519s.png
+INFO Slide 49 captured at 1569.6s -> slide_049_1570s.png
+INFO Slide 50 captured at 1579.6s -> slide_050_1580s.png
+INFO Slide 51 captured at 1604.6s -> slide_051_1605s.png
+INFO Slide 52 captured at 1624.6s -> slide_052_1625s.png
+INFO Slide 53 captured at 1657.7s -> slide_053_1658s.png
+INFO Slide 54 captured at 1659.7s -> slide_054_1660s.png
+INFO Slide 55 captured at 1664.7s -> slide_055_1665s.png
+INFO Slide 56 captured at 1701.7s -> slide_056_1702s.png
+INFO Slide 57 captured at 1730.7s -> slide_057_1731s.png
+INFO Slide 58 captured at 1740.7s -> slide_058_1741s.png
+INFO Slide 59 captured at 1745.7s -> slide_059_1746s.png
+INFO Slide 60 captured at 1750.7s -> slide_060_1751s.png
+INFO Slide 61 captured at 1755.8s -> slide_061_1756s.png
+INFO Slide 62 captured at 1770.8s -> slide_062_1771s.png
+INFO Slide 63 captured at 1780.8s -> slide_063_1781s.png
+INFO Slide 64 captured at 1785.8s -> slide_064_1786s.png
+INFO Slide 65 captured at 1800.8s -> slide_065_1801s.png
+INFO Slide 66 captured at 1810.8s -> slide_066_1811s.png
+INFO Slide 67 captured at 1825.8s -> slide_067_1826s.png
+INFO Slide 68 captured at 1835.8s -> slide_068_1836s.png
+INFO Slide 69 captured at 1903.9s -> slide_069_1904s.png
+INFO Slide 70 captured at 1957.0s -> slide_070_1957s.png
+INFO Slide 71 captured at 1975.0s -> slide_071_1975s.png
+INFO Slide 72 captured at 1982.0s -> slide_072_1982s.png
+INFO Slide 73 captured at 2101.1s -> slide_073_2101s.png
+INFO Slide 74 captured at 2110.1s -> slide_074_2110s.png
+INFO Slide 75 captured at 2249.2s -> slide_075_2249s.png
+INFO Slide 76 captured at 2274.3s -> slide_076_2274s.png
+INFO Slide 77 captured at 2339.3s -> slide_077_2339s.png
+INFO Slide 78 captured at 2361.4s -> slide_078_2361s.png
+INFO Slide 79 captured at 2380.4s -> slide_079_2380s.png
+INFO Slide 80 captured at 2421.4s -> slide_080_2421s.png
+INFO Slide 81 captured at 2440.4s -> slide_081_2440s.png
+INFO Slide 82 captured at 2466.5s -> slide_082_2466s.png
+INFO Slide 83 captured at 2516.5s -> slide_083_2517s.png
+INFO Slide 84 captured at 2534.5s -> slide_084_2535s.png
+INFO Slide 85 captured at 2632.6s -> slide_085_2633s.png
+INFO Slide 86 captured at 2869.9s -> slide_086_2870s.png
+INFO Slide 87 captured at 2883.9s -> slide_087_2884s.png
+INFO Slide 88 captured at 2888.9s -> slide_088_2889s.png
+INFO Slide 89 captured at 2903.9s -> slide_089_2904s.png
+INFO Slide 90 captured at 2954.0s -> slide_090_2954s.png
+INFO Slide 91 captured at 2976.0s -> slide_091_2976s.png
+INFO Slide 92 captured at 3055.1s -> slide_092_3055s.png
+INFO Slide 93 captured at 3095.1s -> slide_093_3095s.png
+INFO Slide 94 captured at 3101.1s -> slide_094_3101s.png
+INFO Slide 95 captured at 3106.1s -> slide_095_3106s.png
+INFO Slide 96 captured at 3123.1s -> slide_096_3123s.png
+INFO Slide 97 captured at 3125.1s -> slide_097_3125s.png
+INFO Slide 98 captured at 3166.2s -> slide_098_3166s.png
+INFO Slide 99 captured at 3171.2s -> slide_099_3171s.png
+INFO Slide 100 captured at 3193.2s -> slide_100_3193s.png
+INFO Slide 101 captured at 3217.2s -> slide_101_3217s.png
+INFO Slide 102 captured at 3241.2s -> slide_102_3241s.png
+INFO Slide 103 captured at 3244.2s -> slide_103_3244s.png
+INFO Slide 104 captured at 3247.2s -> slide_104_3247s.png
+INFO Slide 105 captured at 3252.2s -> slide_105_3252s.png
+INFO Slide 106 captured at 3257.3s -> slide_106_3257s.png
+INFO Slide 107 captured at 3261.3s -> slide_107_3261s.png
+INFO Slide 108 captured at 3291.3s -> slide_108_3291s.png
+INFO Slide 109 captured at 3321.3s -> slide_109_3321s.png
+INFO Slide 110 captured at 3354.4s -> slide_110_3354s.png
+INFO Slide 111 captured at 3365.4s -> slide_111_3365s.png
+INFO Slide 112 captured at 3372.4s -> slide_112_3372s.png
+INFO Slide 113 captured at 3382.4s -> slide_113_3382s.png
+INFO Slide 114 captured at 3387.4s -> slide_114_3387s.png
+INFO Slide 115 captured at 3395.4s -> slide_115_3395s.png
+INFO Slide 116 captured at 3411.4s -> slide_116_3411s.png
+INFO Slide 117 captured at 3468.5s -> slide_117_3468s.png
+INFO Slide 118 captured at 3473.5s -> slide_118_3473s.png
+INFO Slide 119 captured at 3478.5s -> slide_119_3478s.png
+INFO Captured 119 slides -> e2e_output/manifest.json
+INFO Slide 1: 15 chars (conf=93.56)
+INFO Slide 2: 0 chars (conf=95.0)
+INFO Slide 3: 171 chars (conf=86.2)
+INFO Slide 4: 173 chars (conf=84.51)
+INFO Slide 5: 181 chars (conf=85.77)
+INFO Slide 6: 213 chars (conf=79.93)
+INFO Slide 7: 161 chars (conf=83.86)
+INFO Slide 8: 140 chars (conf=84.71)
+INFO Slide 9: 187 chars (conf=84.25)
+INFO Slide 10: 85 chars (conf=83.33)
+INFO Slide 11: 240 chars (conf=80.84)
+INFO Slide 12: 235 chars (conf=77.97)
+INFO Slide 13: 227 chars (conf=85.01)
+INFO Slide 14: 38 chars (conf=74.59)
+INFO Slide 15: 180 chars (conf=87.17)
+INFO Slide 16: 183 chars (conf=87.3)
+INFO Slide 17: 187 chars (conf=86.98)
+INFO Slide 18: 175 chars (conf=84.74)
+INFO Slide 19: 55 chars (conf=85.29)
+INFO Slide 20: 128 chars (conf=83.56)
+INFO Slide 21: 159 chars (conf=82.04)
+INFO Slide 22: 163 chars (conf=84.67)
+INFO Slide 23: 159 chars (conf=85.34)
+INFO Slide 24: 150 chars (conf=87.6)
+INFO Slide 25: 153 chars (conf=83.39)
+INFO Slide 26: 154 chars (conf=81.52)
+INFO Slide 27: 139 chars (conf=86.73)
+INFO Slide 28: 160 chars (conf=82.62)
+INFO Slide 29: 161 chars (conf=83.02)
+INFO Slide 30: 126 chars (conf=86.18)
+INFO Slide 31: 170 chars (conf=74.74)
+INFO Slide 32: 104 chars (conf=85.07)
+INFO Slide 33: 159 chars (conf=76.04)
+INFO Slide 34: 138 chars (conf=77.62)
+INFO Slide 35: 172 chars (conf=74.91)
+INFO Slide 36: 117 chars (conf=85.0)
+INFO Slide 37: 19 chars (conf=51.83)
+INFO Slide 38: 182 chars (conf=84.41)
+INFO Slide 39: 0 chars (conf=95.0)
+INFO Slide 40: 119 chars (conf=83.85)
+INFO Slide 41: 166 chars (conf=84.85)
+INFO Slide 42: 30 chars (conf=90.94)
+INFO Slide 43: 0 chars (conf=95.0)
+INFO Slide 44: 0 chars (conf=95.0)
+INFO Slide 45: 0 chars (conf=95.0)
+INFO Slide 46: 0 chars (conf=95.0)
+INFO Slide 47: 43 chars (conf=91.42)
+INFO Slide 48: 0 chars (conf=95.0)
+INFO Slide 49: 0 chars (conf=95.0)
+INFO Slide 50: 0 chars (conf=95.0)
+INFO Slide 51: 45 chars (conf=85.92)
+INFO Slide 52: 0 chars (conf=95.0)
+INFO Slide 53: 49 chars (conf=75.62)
+INFO Slide 54: 57 chars (conf=84.27)
+INFO Slide 55: 25 chars (conf=85.86)
+INFO Slide 56: 60 chars (conf=93.22)
+INFO Slide 57: 133 chars (conf=89.79)
+INFO Slide 58: 60 chars (conf=84.96)
+INFO Slide 59: 80 chars (conf=88.64)
+INFO Slide 60: 102 chars (conf=79.49)
+INFO Slide 61: 112 chars (conf=82.2)
+INFO Slide 62: 83 chars (conf=85.27)
+INFO Slide 63: 57 chars (conf=91.95)
+INFO Slide 64: 48 chars (conf=92.55)
+INFO Slide 65: 62 chars (conf=89.6)
+INFO Slide 66: 68 chars (conf=90.0)
+INFO Slide 67: 142 chars (conf=71.23)
+INFO Slide 68: 0 chars (conf=95.0)
+INFO Slide 69: 143 chars (conf=85.65)
+INFO Slide 70: 111 chars (conf=80.15)
+INFO Slide 71: 56 chars (conf=79.06)
+INFO Slide 72: 76 chars (conf=91.59)
+INFO Slide 73: 0 chars (conf=95.0)
+INFO Slide 74: 10 chars (conf=94.09)
+INFO Slide 75: 10 chars (conf=76.5)
+INFO Slide 76: 9 chars (conf=77.3)
+INFO Slide 77: 0 chars (conf=95.0)
+INFO Slide 78: 10 chars (conf=76.62)
+INFO Slide 79: 0 chars (conf=95.0)
+INFO Slide 80: 0 chars (conf=95.0)
+INFO Slide 81: 0 chars (conf=95.0)
+INFO Slide 82: 0 chars (conf=95.0)
+INFO Slide 83: 0 chars (conf=95.0)
+INFO Slide 84: 0 chars (conf=95.0)
+INFO Slide 85: 0 chars (conf=95.0)
+INFO Slide 86: 10 chars (conf=63.9)
+INFO Slide 87: 22 chars (conf=75.43)
+INFO Slide 88: 10 chars (conf=73.25)
+INFO Slide 89: 10 chars (conf=72.25)
+INFO Slide 90: 22 chars (conf=78.93)
+INFO Slide 91: 0 chars (conf=95.0)
+INFO Slide 92: 0 chars (conf=95.0)
+INFO Slide 93: 74 chars (conf=36.67)
+INFO Slide 94: 0 chars (conf=95.0)
+INFO Slide 95: 0 chars (conf=95.0)
+INFO Slide 96: 0 chars (conf=95.0)
+INFO Slide 97: 11 chars (conf=49.25)
+INFO Slide 98: 19 chars (conf=38.33)
+INFO Slide 99: 16 chars (conf=41.33)
+INFO Slide 100: 16 chars (conf=46.2)
+INFO Slide 101: 0 chars (conf=95.0)
+INFO Slide 102: 0 chars (conf=95.0)
+INFO Slide 103: 0 chars (conf=95.0)
+INFO Slide 104: 0 chars (conf=95.0)
+INFO Slide 105: 0 chars (conf=95.0)
+INFO Slide 106: 0 chars (conf=95.0)
+INFO Slide 107: 16 chars (conf=50.89)
+INFO Slide 108: 16 chars (conf=47.56)
+INFO Slide 109: 0 chars (conf=95.0)
+INFO Slide 110: 0 chars (conf=95.0)
+INFO Slide 111: 0 chars (conf=95.0)
+INFO Slide 112: 0 chars (conf=95.0)
+INFO Slide 113: 0 chars (conf=95.0)
+INFO Slide 114: 48 chars (conf=66.0)
+INFO Slide 115: 10 chars (conf=48.2)
+INFO Slide 116: 102 chars (conf=91.2)
+INFO Slide 117: 19 chars (conf=37.88)
+INFO Slide 118: 14 chars (conf=93.86)
+INFO Slide 119: 14 chars (conf=93.86)
+INFO OCR complete: 83/119 slides had text
+[download]    1.00KiB at  334.98KiB/s (00:00:00)      119 slides -> e2e_output/
+[2/4] Extracting slide text (OCR) ...
+      83/119 slides had text
+[3/4] Aligning spoken transcript ...
+[download]    3.00KiB at  672.81KiB/s (00:00:00)[download]    7.00KiB at    1.38MiB/s (00:00:00)[download]   15.00KiB at  785.96KiB/s (00:00:00)[download]   31.00KiB at  334.70KiB/s (00:00:00)[download]   63.00KiB at  418.10KiB/s (00:00:00)[download]  127.00KiB at  572.89KiB/s (00:00:00)[download]  255.00KiB at  676.78KiB/s (00:00:00)[download]  418.00KiB at  934.49KiB/s (00:00:00)[download] 100% of  418.00KiB in 00:00:00 at 551.16KiB/s                                                        [download]    1.00KiB at  635.21KiB/s (00:00:00)[download]    3.00KiB at  970.53KiB/s (00:00:00)[download]    7.00KiB at    1.77MiB/s (00:00:00)[download]   15.00KiB at    1.20MiB/s (00:00:00)[download]   31.00KiB at  346.57KiB/s (00:00:00)[download]   63.00KiB at  421.02KiB/s (00:00:00)[download]  127.00KiB at  567.01KiB/s (00:00:00)[download]  255.00KiB at  859.38KiB/s (00:00:00)[download]  449.09KiB at    1.05MiB/s (00:00:00)[download] 100% of  449.09KiB in 00:00:00 at 487.82KiB/s                                                        INFO Using subtitle file: e2e_output/subs/RGZw7k4yKSI.ko.vtt
+INFO Aligned 2594 segments -> 114/119 slides have transcript
+[4/4] Study notes skipped: ANTHROPIC_API_KEY is not set.
+      Set it and run: slide-notes e2e_output/
+      2594 segments -> 114/119 slides
+
+Done. See e2e_output/manifest.json, aligned.md, notes.md

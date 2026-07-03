@@ -41,14 +41,40 @@ def _clean(text: str) -> str:
     return " ".join(text.split())
 
 
+_OVERLAP_WINDOW = 40  # words of tail context to check for overlap
+
+
 def _dedupe(segments: list[TranscriptSegment]) -> list[TranscriptSegment]:
-    """Drop consecutive segments with identical text (common in auto-captions)."""
+    """Collapse the rolling-window duplication of YouTube auto-captions.
+
+    Auto-generated captions repeat the previous line at the head of each cue
+    (``[old line]\\n[new line]``) and emit short "clearing" cues that just repeat
+    the current line. Naive concatenation yields each phrase 2-3x. We de-dupe by
+    word-level overlap merge: for each cue, strip the longest prefix that already
+    matches the tail of what we've emitted, and keep only the genuinely new
+    words. A fully-overlapping cue is dropped, extending the previous segment's
+    end time so slide alignment still covers the full span.
+    """
     out: list[TranscriptSegment] = []
+    recent: list[str] = []  # bounded tail of already-emitted words
     for seg in segments:
-        if out and out[-1].text == seg.text:
-            out[-1] = TranscriptSegment(out[-1].start, seg.end, seg.text)
+        words = seg.text.split()
+        if not words:
             continue
-        out.append(seg)
+        overlap = 0
+        for k in range(min(len(recent), len(words)), 0, -1):
+            if recent[-k:] == words[:k]:
+                overlap = k
+                break
+        new_words = words[overlap:]
+        if not new_words:
+            # Fully redundant cue — keep its timing on the previous segment.
+            if out and seg.end > out[-1].end:
+                out[-1] = TranscriptSegment(out[-1].start, seg.end, out[-1].text)
+            continue
+        out.append(TranscriptSegment(seg.start, seg.end, " ".join(new_words)))
+        recent.extend(new_words)
+        del recent[:-_OVERLAP_WINDOW]
     return out
 
 

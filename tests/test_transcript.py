@@ -46,6 +46,36 @@ def test_parse_vtt_strips_tags_and_dedupes():
     assert segs[1].end == 9.0
 
 
+ROLLING_VTT = """WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.000 --> 00:00:03.000 align:start position:0%
+hello and<00:00:02.000><c> welcome</c>
+
+00:00:03.000 --> 00:00:03.010 align:start position:0%
+hello and welcome
+
+
+00:00:03.010 --> 00:00:05.000 align:start position:0%
+hello and welcome
+to the<00:00:04.000><c> lecture</c>
+
+00:00:05.000 --> 00:00:05.010 align:start position:0%
+to the lecture
+
+"""
+
+
+def test_rolling_window_captions_are_deduped():
+    # YouTube auto-captions repeat the previous line at the head of each cue;
+    # the merged transcript must contain each phrase exactly once, in order.
+    segs = parse_vtt(ROLLING_VTT)
+    assert join_segments(segs) == "hello and welcome to the lecture"
+    # First segment keeps its start; timing is preserved for alignment.
+    assert segs[0].start == 1.0
+
+
 def test_parse_srt():
     segs = parse_srt(SRT)
     assert [s.text for s in segs] == ["Hello and welcome", "second line"]
