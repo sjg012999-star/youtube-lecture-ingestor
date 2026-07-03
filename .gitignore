@@ -30,3 +30,8 @@ slides/
 .DS_Store
 .idea/
 .vscode/
+
+# Local run artefacts
+*.log
+e2e_run.log
+err.log
