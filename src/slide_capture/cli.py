@@ -27,12 +27,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Seconds between sampled frames (default: 1.0)",
     )
     p.add_argument(
-        "--change-threshold", type=int, default=10,
-        help="Min Hamming distance vs. last slide to count as new (default: 10)",
+        "--scene-threshold", type=float, default=0.40,
+        help="Fraction of the frame that must change at once to count as "
+             "a new slide (default: 0.40)",
     )
     p.add_argument(
-        "--stable-distance", type=int, default=4,
-        help="Frames within this distance are the same scene (default: 4)",
+        "--dup-threshold", type=float, default=0.05,
+        help="Below this fraction of difference vs. an earlier slide, the "
+             "scene is that slide re-appearing, not a new one (default: 0.05)",
     )
     p.add_argument(
         "--stability", type=int, default=2,
@@ -59,8 +61,8 @@ def main(argv: list[str] | None = None) -> int:
 
     config = CaptureConfig(
         interval_sec=args.interval,
-        change_threshold=args.change_threshold,
-        stable_distance=args.stable_distance,
+        scene_threshold=args.scene_threshold,
+        dup_threshold=args.dup_threshold,
         stability=args.stability,
         max_frame_width=args.max_width,
         keep_video=not args.discard_video,

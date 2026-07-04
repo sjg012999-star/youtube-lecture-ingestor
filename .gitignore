@@ -19,7 +19,7 @@ htmlcov/
 # Project runtime output
 downloads/
 output/
-e2e_output/
+e2e_output*/
 slides/
 *.mp4
 *.mkv

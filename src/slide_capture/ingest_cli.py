@@ -49,8 +49,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Seconds between sampled frames (default: 1.0)",
     )
     p.add_argument(
-        "--change-threshold", type=int, default=10,
-        help="Min Hamming distance vs. last slide to count as new (default: 10)",
+        "--scene-threshold", type=float, default=0.40,
+        help="Fraction of the frame that must change at once to count as "
+             "a new slide (default: 0.40)",
     )
     # Phase 1
     p.add_argument(
@@ -91,7 +92,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         args.source,
         args.output,
         CaptureConfig(
-            interval_sec=args.interval, change_threshold=args.change_threshold
+            interval_sec=args.interval, scene_threshold=args.scene_threshold
         ),
     )
     print(f"      {capture.slide_count} slides -> {args.output}/")

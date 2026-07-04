@@ -24,10 +24,10 @@ logger = logging.getLogger(__name__)
 @dataclass
 class CaptureConfig:
     interval_sec: float = 1.0
-    change_threshold: int = 10
-    stable_distance: int = 4
+    scene_threshold: float = 0.40   # fraction of blocks that must change at once
+    dup_threshold: float = 0.05     # below this fraction vs. an old slide = same slide
     stability: int = 2
-    hash_size: int = 8
+    grid: int = 8
     max_frame_width: int = 1280
     download_format: str = downloader.DEFAULT_FORMAT
     keep_video: bool = True
@@ -76,36 +76,81 @@ def capture_slides(
 
     # --- Stream frames through the detector -------------------------------
     detector = SlideDetector(
-        change_threshold=config.change_threshold,
-        stable_distance=config.stable_distance,
+        grid=config.grid,
+        scene_threshold=config.scene_threshold,
+        dup_threshold=config.dup_threshold,
         stability=config.stability,
-        hash_size=config.hash_size,
     )
     slides: list[Slide] = []
+    by_index: dict[int, Slide] = {}
+
+    # The slide currently on screen: which index, and the freshest frame that
+    # the detector *verified* still matches it (so the saved image reflects the
+    # slide's final state — e.g. all progressively revealed bullets — without
+    # ever picking up a transition frame of the next slide).
+    current_index: int | None = None
+    current_frame = None
+    last_ts = 0.0
+
+    def _save(slide: Slide, frame_bgr) -> None:
+        image = frame_sampler.resize_max_width(frame_bgr, config.max_frame_width)
+        frame_sampler.write_image(str(out / slide.image_path), image)
+
+    def _close_window(at: float) -> None:
+        if current_index is None:
+            return
+        slide = by_index[current_index]
+        slide.appearances[-1][1] = round(at, 3)
+        if current_frame is not None:
+            _save(slide, current_frame)
 
     for timestamp, frame_bgr in frame_sampler.sample_frames(
         video_path, interval_sec=config.interval_sec
     ):
         gray = frame_sampler.to_grayscale(frame_bgr)
         event = detector.process(timestamp, gray)
-        if event is None:
+        last_ts = timestamp
+        if event is None or event.index == current_index:
+            # Only keep frames the detector confirmed as the current slide;
+            # transition/animation frames must never overwrite its image.
+            if current_index is not None and detector.on_committed_scene:
+                current_frame = frame_bgr
             continue
 
-        image = frame_sampler.resize_max_width(frame_bgr, config.max_frame_width)
-        filename = f"slide_{event.index:03d}_{event.committed_at:.0f}s.png"
-        image_path = out / filename
-        frame_sampler.write_image(str(image_path), image)
+        ended = (
+            event.prev_scene_ended_at
+            if event.prev_scene_ended_at is not None
+            else event.appeared_at
+        )
+        _close_window(ended)
 
-        slides.append(
-            Slide(
+        if event.is_new:
+            filename = f"slide_{event.index:03d}_{event.committed_at:.0f}s.png"
+            slide = Slide(
                 index=event.index,
                 appeared_at_sec=round(event.appeared_at, 3),
                 captured_at_sec=round(event.committed_at, 3),
                 image_path=filename,
-                phash=hex_hash(event.phash, config.hash_size),
+                phash=hex_hash(event.phash),
+                appearances=[[round(event.appeared_at, 3), None]],
             )
-        )
-        logger.info("Slide %d captured at %.1fs -> %s", event.index, event.committed_at, filename)
+            _save(slide, frame_bgr)
+            slides.append(slide)
+            by_index[event.index] = slide
+            logger.info(
+                "Slide %d captured at %.1fs -> %s",
+                event.index, event.committed_at, filename,
+            )
+        else:
+            slide = by_index[event.index]
+            slide.appearances.append([round(event.appeared_at, 3), None])
+            logger.info(
+                "Slide %d re-appeared at %.1fs", event.index, event.appeared_at
+            )
+        current_index = event.index
+        current_frame = frame_bgr
+
+    _close_window(duration or last_ts)
 
     # --- Optionally drop the downloaded video -----------------------------
     if downloaded_path is not None and not config.keep_video and downloaded_path.exists():
@@ -121,10 +166,10 @@ def capture_slides(
         duration_sec=round(duration, 3) if duration else None,
         params={
             "interval_sec": config.interval_sec,
-            "change_threshold": config.change_threshold,
-            "stable_distance": config.stable_distance,
+            "scene_threshold": config.scene_threshold,
+            "dup_threshold": config.dup_threshold,
             "stability": config.stability,
-            "hash_size": config.hash_size,
+            "grid": config.grid,
             "max_frame_width": config.max_frame_width,
         },
         slides=slides,

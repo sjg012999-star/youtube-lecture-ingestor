@@ -1,6 +1,12 @@
 import numpy as np
 
-from slide_capture.hashing import dhash, hamming_distance, hex_hash
+from slide_capture.hashing import (
+    block_signature,
+    changed_blocks,
+    dhash,
+    hamming_distance,
+    hex_hash,
+)
 
 
 def _gradient(seed: int, size: int = 64) -> np.ndarray:
@@ -31,3 +37,25 @@ def test_hamming_distance_basic():
 
 def test_hex_hash_width():
     assert hex_hash(0xFF, hash_size=8) == "00000000000000ff"
+
+
+def test_block_signature_localises_change():
+    base = _gradient(1, size=128)
+    modified = base.copy()
+    modified[:32, :32] = 255  # blank out the top-left corner only
+
+    sig_a = block_signature(base, grid=8)
+    sig_b = block_signature(modified, grid=8)
+    changed = changed_blocks(sig_a, sig_b)
+
+    assert len(sig_a) == 64
+    # Only the corner blocks change; the rest of the frame is untouched.
+    assert 1 <= sum(changed) <= 8
+    changed_indices = {i for i, c in enumerate(changed) if c}
+    assert changed_indices <= {r * 8 + c for r in range(3) for c in range(3)}
+
+
+def test_block_signature_identical_frames_no_change():
+    base = _gradient(2, size=128)
+    sig = block_signature(base, grid=8)
+    assert not any(changed_blocks(sig, sig))

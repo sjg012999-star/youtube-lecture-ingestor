@@ -32,11 +32,16 @@ source ──► download ──► sample frames ──► detect slide change 
 
 - **Frame sampling** (`frame_sampler.py`): decodes the video with OpenCV and
   yields one frame per `--interval` seconds (skips intermediate frames cheaply).
-- **Slide detection** (`slide_detector.py`): compares frames with a 64-bit
-  difference hash (dHash). A slide is only saved once it has stayed visually
-  **stable** for a few samples (debounces fade/animation transitions) and is
-  **different enough** from the last saved slide (deduplication). This module is
-  pure NumPy and fully unit-tested without video/network.
+- **Slide detection** (`slide_detector.py`): compares frames as an 8×8 grid of
+  per-block signatures (dHash + mean luminance). A new slide needs a **broad
+  simultaneous change** across the frame, so presenter webcams, mouse cursors
+  and other localised motion never fragment a static slide. Every stable scene
+  is checked against **all previously captured slides** (ignoring each slide's
+  recorded motion regions): a slide the lecturer returns to is recorded as a
+  re-appearance — its time window grows, no duplicate is saved. Saved images
+  are refreshed with the last *verified* frame of each showing, so
+  progressively revealed bullets end up in the picture. Pure NumPy, fully
+  unit-tested without video/network.
 - **Orchestration** (`capture.py`): wires download → sample → detect → write,
   producing slide PNGs and `manifest.json`.
 
@@ -80,7 +85,7 @@ output/
   "title": "Lecture 1",
   "duration_sec": 3600.0,
   "slide_count": 42,
-  "params": { "interval_sec": 1.0, "change_threshold": 10, "stability": 2 },
+  "params": { "interval_sec": 1.0, "scene_threshold": 0.4, "dup_threshold": 0.05 },
   "slides": [
     { "index": 1, "appeared_at_sec": 0.0, "captured_at_sec": 1.0,
       "image_path": "slide_001_0s.png", "phash": "9f3c..." }
@@ -93,15 +98,18 @@ output/
 | Flag | Meaning | Default |
 | --- | --- | --- |
 | `--interval` | Seconds between sampled frames | `1.0` |
-| `--change-threshold` | Min hash distance vs. last slide to count as new | `10` |
-| `--stable-distance` | Frames within this distance are the same scene | `4` |
+| `--scene-threshold` | Fraction of the frame that must change at once to count as a new slide | `0.40` |
+| `--dup-threshold` | Below this difference vs. an earlier slide, the scene is that slide re-appearing | `0.05` |
 | `--stability` | Consecutive stable samples required before capture | `2` |
 | `--max-width` | Downscale saved slides to this width (`0` = off) | `1280` |
 | `--discard-video` | Delete the downloaded video after capture | off |
 
-If slides are being **missed**, lower `--change-threshold`. If you get
-**duplicates** on busy/animated slides, raise `--change-threshold` or
-`--stability`.
+Presenter webcams, mouse cursors and other localised motion are ignored: a new
+slide needs a broad simultaneous change, and every stable scene is checked
+against all earlier slides so a slide the lecturer returns to extends its time
+window instead of duplicating. If slides are **missed**, lower
+`--scene-threshold`; if you see **duplicates**, raise `--dup-threshold`
+slightly or `--stability`.
 
 ### Programmatic API
 
@@ -111,7 +119,7 @@ from slide_capture import capture_slides, CaptureConfig
 result = capture_slides(
     "https://youtu.be/VIDEO_ID",
     "output/",
-    CaptureConfig(interval_sec=1.0, change_threshold=10, stability=2),
+    CaptureConfig(interval_sec=1.0, scene_threshold=0.40, dup_threshold=0.05),
 )
 print(result.slide_count, "slides")
 ```

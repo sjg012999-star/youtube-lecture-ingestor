@@ -1,6 +1,7 @@
 from slide_capture.transcript import (
     TranscriptSegment,
     align_segments_to_slides,
+    format_transcript,
     join_segments,
     parse_srt,
     parse_timestamp,
@@ -112,6 +113,49 @@ def test_segment_before_first_slide_goes_to_slide_one():
     slides = [{"index": 1, "appeared_at_sec": 5.0}]
     aligned = align_segments_to_slides(slides, [TranscriptSegment(0.0, 2.0, "intro")])
     assert join_segments(aligned[1]) == "intro"
+
+
+def test_reappearing_slide_collects_speech_from_every_showing():
+    # Slide 1 shown twice (0-10s and 20-30s), slide 2 in between.
+    slides = [
+        {"index": 1, "appeared_at_sec": 0.0,
+         "appearances": [[0.0, 10.0], [20.0, 30.0]]},
+        {"index": 2, "appeared_at_sec": 10.0, "appearances": [[10.0, 20.0]]},
+    ]
+    segments = [
+        TranscriptSegment(1.0, 2.0, "first showing"),
+        TranscriptSegment(12.0, 13.0, "other slide"),
+        TranscriptSegment(21.0, 22.0, "back again"),
+    ]
+    aligned = align_segments_to_slides(slides, segments)
+    assert join_segments(aligned[1]) == "first showing back again"
+    assert join_segments(aligned[2]) == "other slide"
+
+
+def test_format_transcript_breaks_paragraphs_on_pauses():
+    segments = [
+        TranscriptSegment(0.0, 2.0, "first sentence"),
+        TranscriptSegment(2.5, 4.0, "continues here."),
+        TranscriptSegment(10.0, 12.0, "after a long pause"),  # 6s gap
+    ]
+    out = format_transcript(segments)
+    assert out == "first sentence continues here.\n\nafter a long pause"
+
+
+def test_format_transcript_wraps_very_long_paragraphs():
+    segments = [
+        TranscriptSegment(float(i), float(i) + 0.9, "word " * 30) for i in range(20)
+    ]
+    out = format_transcript(segments, max_paragraph_chars=500)
+    assert "\n\n" in out  # long uninterrupted speech still gets broken up
+
+
+def test_format_transcript_orders_segments_by_time():
+    segments = [
+        TranscriptSegment(20.0, 21.0, "later"),
+        TranscriptSegment(1.0, 2.0, "earlier"),
+    ]
+    assert format_transcript(segments) == "earlier\n\nlater"
 
 
 def test_align_handles_unsorted_slides():

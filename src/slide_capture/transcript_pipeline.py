@@ -26,7 +26,7 @@ from .net import ensure_ca_bundle
 from .transcript import (
     TranscriptSegment,
     align_segments_to_slides,
-    join_segments,
+    format_transcript,
     parse_subtitle_file,
 )
 
@@ -125,7 +125,7 @@ def align_transcript(
 
     slides_with_text = 0
     for slide in slides:
-        text = join_segments(aligned.get(int(slide["index"]), []))
+        text = format_transcript(aligned.get(int(slide["index"]), []))
         slide["transcript"] = text
         if text:
             slides_with_text += 1

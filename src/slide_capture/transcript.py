@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 _TS_RE = re.compile(r"(\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}")
 _TAG_RE = re.compile(r"<[^>]+>")  # strip <c>, <00:00:01.000>, etc.
@@ -122,18 +123,33 @@ def parse_subtitle_file(path: str) -> list[TranscriptSegment]:
 def slide_windows(
     slides: list[dict], time_key: str = "appeared_at_sec"
 ) -> list[tuple[int, float, float]]:
-    """Return ``(index, start_sec, end_sec)`` windows; each slide owns time from
-    its appearance until the next slide appears (last one runs to +inf)."""
+    """Return ``(index, start_sec, end_sec)`` windows in chronological order.
+
+    A slide with an ``appearances`` list (it re-appeared later in the lecture)
+    contributes one window per appearance, so speech from every showing is
+    attributed to the same slide. Each window owns the time from its start
+    until the next window starts (the last runs to +inf), so transition
+    moments are covered too. Slides without ``appearances`` fall back to their
+    single appearance timestamp.
+    """
 
     def start_of(s: dict) -> float:
         return float(s.get(time_key, s.get("captured_at_sec", 0.0)) or 0.0)
 
-    ordered = sorted(slides, key=start_of)
+    starts: list[tuple[float, int]] = []
+    for s in slides:
+        idx = int(s["index"])
+        apps = s.get("appearances") or []
+        if apps:
+            starts.extend((float(a[0]), idx) for a in apps)
+        else:
+            starts.append((start_of(s), idx))
+    starts.sort()
+
     windows: list[tuple[int, float, float]] = []
-    for i, s in enumerate(ordered):
-        start = start_of(s)
-        end = start_of(ordered[i + 1]) if i + 1 < len(ordered) else float("inf")
-        windows.append((int(s["index"]), start, end))
+    for i, (start, idx) in enumerate(starts):
+        end = starts[i + 1][0] if i + 1 < len(starts) else float("inf")
+        windows.append((idx, start, end))
     return windows
 
 
@@ -163,3 +179,34 @@ def align_segments_to_slides(
 
 def join_segments(segments: list[TranscriptSegment]) -> str:
     return " ".join(seg.text for seg in segments).strip()
+
+
+def format_transcript(
+    segments: list[TranscriptSegment],
+    *,
+    pause_sec: float = 3.0,
+    max_paragraph_chars: int = 700,
+) -> str:
+    """Render a slide's segments as readable lecture-note paragraphs.
+
+    A paragraph breaks where the lecturer pauses (gap between segments longer
+    than ``pause_sec`` — which also covers time spent on other slides for a
+    slide that re-appears), or when a paragraph grows past
+    ``max_paragraph_chars`` so a long uninterrupted stretch stays readable.
+    """
+    paragraphs: list[str] = []
+    current: list[str] = []
+    current_len = 0
+    prev_end: Optional[float] = None
+
+    for seg in sorted(segments, key=lambda s: s.start):
+        gap = (seg.start - prev_end) if prev_end is not None else 0.0
+        if current and (gap > pause_sec or current_len >= max_paragraph_chars):
+            paragraphs.append(" ".join(current))
+            current, current_len = [], 0
+        current.append(seg.text)
+        current_len += len(seg.text) + 1
+        prev_end = seg.end
+    if current:
+        paragraphs.append(" ".join(current))
+    return "\n\n".join(paragraphs).strip()
